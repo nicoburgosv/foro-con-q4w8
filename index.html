@@ -489,7 +489,7 @@ function items(){
     if(tto[c.n]) c.t = tto[c.n];
     if(c.foro > F) return;                                   // aún no existía
     // cerrado: visible en el foro donde se cerró; omitido en los siguientes
-    if(c.e === 'cerrado' && c.closedAt && c.closedAt < F) return;
+    if(c.e === 'cerrado' && c.closedAt != null && c.closedAt < F) return;
     const ov = nvo[c.n + '_f' + F];
     c.esNuevo = (ov !== undefined && ov !== null) ? !!ov : (c.foro === F);
     c.atraso = (!['cerrado','informativo'].includes(c.e) && pf(c.fp) && pf(c.fp) < Fiso) ? dias(pf(c.fp), Fiso) : 0;
